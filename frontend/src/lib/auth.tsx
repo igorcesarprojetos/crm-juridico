@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { api } from './api';
+import React from 'react';
 
 type User = { id: string; nome: string; email: string; perfil: string };
 

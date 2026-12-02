@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import Modal from '../components/Modal';
 import Badge from '../components/Badge';
 import Toast from '../components/Toast';
+import React from 'react';
 
 interface Atendimento {
   id: string;
@@ -74,7 +75,8 @@ export default function ClienteDetalhe() {
               {cliente.telefone && <div>📞 {cliente.telefone}</div>}
               {cliente.email && <div>✉️ {cliente.email}</div>}
               {cliente.endereco && <div>📍 {cliente.endereco}</div>}
-              {cliente.ativo && <div>📍ativo: {cliente.ativo?'Sim':'Não'}</div>}
+              {/* {cliente.ativo && <div>📍ativo: {cliente.ativo?'Sim':'Não'}</div>} */}
+              <div>📍ativo: {cliente.ativo?'Sim':'Não'}</div>
             </div>
           </div>
           <button

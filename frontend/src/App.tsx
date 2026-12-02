@@ -9,6 +9,7 @@ import Processos from './pages/Processos';
 import ProcessoDetalhe from './pages/ProcessoDetalhe';
 import Agenda from './pages/Agenda';
 import Configuracoes from './pages/Configuracoes';
+import React from 'react';
 
 function EmBreve({ titulo }: { titulo: string }) {
   return (

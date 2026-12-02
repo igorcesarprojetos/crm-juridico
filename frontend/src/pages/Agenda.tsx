@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import Modal from '../components/Modal';
 import Badge from '../components/Badge';
 import Toast from '../components/Toast';
+import React from 'react';
 
 interface Evento {
   id: string;

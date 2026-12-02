@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import Modal from '../components/Modal';
 import Toast from '../components/Toast';
+import React from 'react';
 
-interface Cliente {
+class Cliente {
   id: string;
   tipo: 'PF' | 'PJ';
   nome: string;
@@ -15,6 +16,31 @@ interface Cliente {
   observacoes: string | null;
   ativo: boolean;
   _count: { processos: number; atendimentos: number };
+
+  constructor(
+    id:string,
+    tipo:'PF'|'PJ',
+    nome: string,
+    cpfCnpj: string | null,
+    email: string | null,
+    telefone: string | null,
+    endereco: string | null,
+    observacoes: string | null,
+    ativo: boolean,
+    _count: { processos: number; atendimentos: number }){
+
+    this.id=id
+    this.tipo= tipo
+    this.nome=nome
+    this.cpfCnpj = cpfCnpj
+    this.email=email
+    this.telefone=telefone
+    this.endereco=endereco
+    this.observacoes=observacoes
+    this.ativo=ativo
+    this._count = _count
+
+  }
 }
 
 export default function Clientes() {
@@ -52,10 +78,11 @@ export default function Clientes() {
     carregar();
   }
 
-  async function deleteCliente(cliente: Cliente){
+  async function desativarCliente(cliente: Cliente){
 
     if (!cliente || (cliente && !cliente.id) ) return;
-    if (!confirm(`Deseja excluir o cliente ${cliente.nome} ? Esta ação é irreversível.`)) return;
+    //if (!confirm(`Deseja desativar o cliente ${cliente.nome} ? Esta ação é irreversível.`)) return;
+    if (!confirm(`Deseja desativar o cliente ${cliente.nome} ?`)) return;
     try {
       await api.delete(`/clientes/${cliente.id}`);
       setToast({ msg: 'Cliente desativado', tipo: 'sucesso' });
@@ -140,7 +167,7 @@ export default function Clientes() {
                     Editar →
                   </Link>
                 </td><td className="px-4 py-3 text-right">
-                  <Link to={''} onClick={()=>deleteCliente(c)} className="text-brand-600 hover:underline text-xs">
+                  <Link to={''} onClick={()=>desativarCliente(c)} className="text-brand-600 hover:underline text-xs">
                     Desativar →
                   </Link>
                 </td>
@@ -334,6 +361,7 @@ function ModalCliente({
   const [endereco, setEndereco] = useState('');
   const [observacoes, setObservacoes] = useState('');
   const [salvando, setSalvando] = useState(false);
+  const [ativo, setAtivo] = useState(false);
   //const [stateCliente , setCliente] = useState<Cliente | null>(null);
   
   // ✅ useEffect SEMPRE no topo, sem condicional
@@ -346,6 +374,7 @@ function ModalCliente({
       setTelefone(cliente.telefone || '');
       setEndereco(cliente.endereco || '');
       setObservacoes(cliente.observacoes || '');
+      setAtivo(cliente.ativo);
     } else {
       // reset para "novo cliente"
       setTipo('PF');
@@ -355,6 +384,7 @@ function ModalCliente({
       setTelefone('');
       setEndereco('');
       setObservacoes('');
+      setAtivo(false);
     }
   }, [cliente, aberto]);  // 👈 inclua `aberto` também
 
@@ -431,6 +461,11 @@ function ModalCliente({
           <label className="block text-sm font-medium text-slate-700 mb-1">Observações</label>
           <textarea value={observacoes!} onChange={(e) => setObservacoes(e.target.value)} rows={3}
             className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1">Ativo</label>
+          <input type='checkbox'  checked={ativo} onChange={(e) => setAtivo(e.target.checked)} 
+          className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <button type="button" onClick={onFechar} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">

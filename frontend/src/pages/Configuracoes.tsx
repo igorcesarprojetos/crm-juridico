@@ -3,6 +3,7 @@ import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import Modal from '../components/Modal';
 import Toast from '../components/Toast';
+import React from 'react';
 
 interface Usuario {
   id: string; nome: string; email: string; perfil: string; ativo: boolean;
