@@ -1,6 +1,5 @@
 import { defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
-import { jsx } from 'react/jsx-runtime';
 
 export default defineConfig({
   plugins: [react()],

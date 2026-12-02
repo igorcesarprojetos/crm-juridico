@@ -12,6 +12,7 @@ const clienteSchema = z.object({
   telefone: z.string().optional().nullable(),
   endereco: z.string().optional().nullable(),
   observacoes: z.string().optional().nullable(),
+  ativo:z.boolean().default(true)
 });
 
 const listQuerySchema = z.object({

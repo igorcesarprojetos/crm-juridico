@@ -56,14 +56,6 @@ export default function ClienteDetalhe() {
     <div>
       <Link to="/clientes" className="text-sm text-brand-600 hover:underline">‹ Voltar para clientes</Link>
 
-      <a
-        href={`/api/lgpd/clientes/${cliente.id}/exportar`}
-        target="_blank"
-        className="text-xs text-brand-600 hover:underline"
-      >
-        ⬇ Exportar dados (LGPD)
-      </a>
-
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-6 mt-3 mb-6">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
           <div>

@@ -394,11 +394,11 @@ function ModalCliente({
       try {
         if(isCliente){
           await api.put(`/clientes/${cliente!.id}`, {
-            tipo, nome, cpfCnpj, email, telefone, endereco, observacoes,
+            tipo, nome, cpfCnpj, email, telefone, endereco, observacoes,ativo
             });
         }else{
           await api.post('/clientes', {
-            tipo, nome, cpfCnpj, email, telefone, endereco, observacoes,
+            tipo, nome, cpfCnpj, email, telefone, endereco, observacoes,ativo
           });
         }   
         setNome(''); setCpfCnpj(''); setEmail(''); setTelefone(''); setEndereco(''); setObservacoes('');
@@ -465,7 +465,7 @@ function ModalCliente({
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Ativo</label>
           <input type='checkbox'  checked={ativo} onChange={(e) => setAtivo(e.target.checked)} 
-          className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+          className="px-3 py-2 border border-slate-300 rounded-lg" />
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <button type="button" onClick={onFechar} className="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">
