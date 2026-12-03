@@ -1,6 +1,7 @@
 import { ReactNode, useState } from 'react';
 import { useAuth } from '../lib/auth';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import React from 'react';
 
 const NAV = [
   { to: '/', label: 'Início', icon: '📊' },
@@ -24,9 +25,9 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex">
       {/* Sidebar desktop */}
-      <aside className="hidden md:flex flex-col w-60 bg-white border-r border-slate-200">
+      <aside className="hidden md:flex flex-col w-60 bg-black border-r border-slate-200">
         <div className="p-5 border-b border-slate-200">
-          <h1 className="font-bold text-slate-800 flex items-center gap-2">
+          <h1 className="font-bold text-slate-100 flex items-center gap-2">
             <span>⚖️</span> CRM Jurídico
           </h1>
         </div>
@@ -38,7 +39,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition ${
                 location.pathname === item.to
                   ? 'bg-brand-50 text-brand-700'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-slate-500 hover:bg-slate-50'
               }`}
             >
               <span>{item.icon}</span> {item.label}
@@ -46,7 +47,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="p-3 border-t border-slate-200">
-          <div className="text-sm font-medium text-slate-700 truncate">{user?.nome}</div>
+          <div className="text-sm font-medium text-slate-400 truncate">{user?.nome}</div>
           <div className="text-xs text-slate-400 mb-2">{user?.perfil}</div>
           <button
             onClick={handleLogout}
