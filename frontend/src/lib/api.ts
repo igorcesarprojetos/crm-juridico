@@ -1,11 +1,10 @@
 import axios from 'axios';
-//import 'dotenv/config.js'
 
-//const API_URL = process.env.URL;
+const API_URL = import.meta.env.VITE_URL;
 
 export const api = axios.create({
-  //baseURL: `${API_URL}/api`,
-  baseURL: '/api',
+  baseURL: `${API_URL}/api`,
+  //baseURL: '/api',
 });
 
 api.interceptors.request.use((config) => {
