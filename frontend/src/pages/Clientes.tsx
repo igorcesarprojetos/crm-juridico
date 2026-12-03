@@ -164,16 +164,16 @@ export default function Clientes() {
                       }
                     } 
                     className="text-brand-600 hover:underline text-xs">
-                    Editar →
+                    <i className="fa-solid fa-pen"></i>Editar →
                   </Link>
-                </td><td className="px-4 py-3 text-right">
-                  <Link to={''} onClick={()=>desativarCliente(c)} className="text-brand-600 hover:underline text-xs">
-                    Desativar →
-                  </Link>
+                </td><td className="px-4 py-3 text-right">                  
+                  { c.ativo && <Link to={''} onClick={()=>desativarCliente(c)} className="text-brand-600 hover:underline text-xs">
+                    <i className="fa-solid fa-lock-open"></i>Desativar →
+                  </Link>}
                 </td>
                 <td className="px-4 py-3 text-right">
                   <Link to={`/clientes/${c.id}`} className="text-brand-600 hover:underline text-xs">
-                    Ver ficha →
+                    <i className="fa-solid fa-receipt"></i>Ver ficha →
                   </Link>
                 </td>
               </tr>
