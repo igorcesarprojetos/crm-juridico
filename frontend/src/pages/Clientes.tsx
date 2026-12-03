@@ -86,6 +86,7 @@ export default function Clientes() {
     try {
       await api.delete(`/clientes/${cliente.id}`);
       setToast({ msg: 'Cliente desativado', tipo: 'sucesso' });
+      carregar()
     } catch(e) {
       setToast({ msg: 'Erro ao desativar cliente', tipo: 'erro' });
     }
@@ -182,7 +183,7 @@ export default function Clientes() {
         </table>
 
         {/* Mobile */}
-        <div className="md:hidden divide-y divide-slate-100">
+        {/* <div className="md:hidden divide-y divide-slate-100">
           {items.map((c) => (
             <Link key={c.id} to={`/clientes/${c.id}`} className="block p-4 hover:bg-slate-50">
               <div className="flex items-start justify-between gap-3">
@@ -195,11 +196,63 @@ export default function Clientes() {
                     {c._count.processos} processo(s) · {c._count.atendimentos} atendimento(s)
                   </div>
                 </div>
-                <span className="text-slate-400">→</span>
+                <span className="text-slate-400"><i className="fa-solid fa-receipt"></i>→</span>
               </div>
             </Link>
           ))}
+        </div> */}
+
+        {/* Mobile */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {items.map((c) => (
+            <div key={c.id} className="p-4 hover:bg-slate-50">
+              <div className="min-w-0">
+                <Link
+                  to={`/clientes/${c.id}`}
+                  className="font-medium text-slate-800 hover:text-brand-600 block truncate"
+                >
+                  {c.tipo === 'PF' ? '👤' : '🏢'} {c.nome}
+                </Link>
+                <div className="text-xs text-slate-500 mt-0.5">
+                  {c.cpfCnpj || c.telefone || '—'}
+                </div>
+                <div className="text-xs text-slate-400 mt-1">
+                  {c._count.processos} processo(s) · {c._count.atendimentos} atendimento(s)
+                </div>
+              </div>
+
+              {/* Barra de ações mobile */}
+              <div className="flex items-center justify-end gap-4 mt-3 pt-2.5 border-t border-slate-100 text-xs">
+                <button
+                  onClick={() => {
+                    setModalAberto(true);
+                    setCliente(c);
+                  }}
+                  className="text-brand-600 hover:underline flex items-center gap-1"
+                >
+                  <i className="fa-solid fa-pen"></i> Editar →
+                </button>
+
+                {c.ativo && (
+                  <button
+                    onClick={() => desativarCliente(c)}
+                    className="text-brand-600 hover:underline flex items-center gap-1"
+                  >
+                    <i className="fa-solid fa-lock-open"></i> Desativar →
+                  </button>
+                )}
+
+                <Link
+                  to={`/clientes/${c.id}`}
+                  className="text-brand-600 hover:underline flex items-center gap-1"
+                >
+                  <i className="fa-solid fa-receipt"></i> Ver ficha →
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
+
 
         {items.length === 0 && !carregando && (
           <div className="p-8 text-center text-slate-500 text-sm">
