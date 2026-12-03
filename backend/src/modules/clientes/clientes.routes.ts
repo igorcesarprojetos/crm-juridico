@@ -23,6 +23,39 @@ const listQuerySchema = z.object({
   pageSize: z.coerce.number().min(1).max(100).default(20),
 });
 
+// Extrai a tipagem automática do Zod
+export type ClienteInput = z.input<typeof clienteSchema>;
+export type ClienteProps = z.infer<typeof clienteSchema>;
+ class Cliente {
+  tipo: 'PF' | 'PJ';
+  nome: string;
+  cpfCnpj?: string | null;
+  email?: string | null;
+  telefone?: string | null;
+  endereco?: string | null;
+  observacoes?: string | null;
+  ativo: boolean;
+
+  constructor(dados: ClienteInput) {
+    // Valida os dados e aplica os valores padrão ('PF' e true)
+    const validado = clienteSchema.parse(dados);
+
+    this.tipo = validado.tipo;
+    this.nome = validado.nome;
+    this.cpfCnpj = validado.cpfCnpj;
+    this.email = validado.email;
+    this.telefone = validado.telefone;
+    this.endereco = validado.endereco;
+    this.observacoes = validado.observacoes;
+    this.ativo = validado.ativo;
+  }
+
+  // Exemplo de método útil que uma classe oferece
+  isPessoaJuridica(): boolean {
+    return this.tipo === 'PJ';
+  }
+}
+
 export async function clientesRoutes(app: FastifyInstance) {
   app.addHook('preHandler', autenticar);
 
@@ -94,18 +127,19 @@ export async function clientesRoutes(app: FastifyInstance) {
   // CRIAR
   app.post('/', async (request, reply) => {
     const data = clienteSchema.parse(request.body);
+    const _cliente: Cliente = new Cliente(data);
     const user = request.user as { sub: string };
 
-    if (data.cpfCnpj) {
-      const existente = await prisma.cliente.findUnique({ where: { cpfCnpj: data.cpfCnpj } });
+    if (_cliente.cpfCnpj) {
+      const existente = await prisma.cliente.findUnique({ where: { cpfCnpj: _cliente.cpfCnpj } });
       if (existente) return reply.status(409).send({ erro: 'CPF/CNPJ já cadastrado' });
     }
 
     const cliente = await prisma.cliente.create({
       data: {
-        ...data,
-        email: data.email || null,
-        cpfCnpj: data.cpfCnpj || null,
+        ..._cliente,
+        email: _cliente.email || null,
+        cpfCnpj: _cliente.cpfCnpj || null,
       },
     });
 
